@@ -1,6 +1,36 @@
 # Netlify 环境变量故障排查指南
 
-## 问题：已配置环境变量但仍显示 "Supabase 未正确配置"
+## 问题 1：构建失败 - Secrets Scanning 检测到密钥
+
+### 错误信息
+```
+Secrets scanning found secrets in build.
+Secret env var "VITE_SUPABASE_ANON_KEY"'s value detected
+Secret env var "VITE_SUPABASE_URL"'s value detected
+```
+
+### 原因
+Netlify 的安全扫描检测到环境变量值出现在构建输出中。对于 Supabase 来说，这是**正常的**，因为：
+- `VITE_SUPABASE_ANON_KEY` 是**公开密钥**，设计为在客户端使用
+- Vite 在构建时会将这些值替换到代码中
+- 这些密钥**应该**出现在构建输出中
+
+### 解决方法
+项目已配置 `netlify.toml` 来忽略这些公开密钥的扫描：
+
+```toml
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_ANON_KEY,VITE_SUPABASE_URL"
+```
+
+**如果仍然失败，请检查：**
+1. 确认 `netlify.toml` 文件已提交到 Git 仓库
+2. 确认配置语法正确（如上所示）
+3. 重新推送代码并触发部署
+
+---
+
+## 问题 2：已配置环境变量但仍显示 "Supabase 未正确配置"
 
 如果你已经在 Netlify 上配置了 `VITE_SUPABASE_URL` 和 `VITE_SUPABASE_ANON_KEY`，但应用仍然报错，请按以下步骤排查：
 

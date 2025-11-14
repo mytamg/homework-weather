@@ -2,6 +2,10 @@
   command = "npm run build"
   publish = "dist"
 
+# 配置 Netlify 忽略 Supabase 公开密钥（这些密钥设计为在客户端使用）
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_ANON_KEY,VITE_SUPABASE_URL"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

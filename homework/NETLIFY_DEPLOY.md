@@ -41,6 +41,12 @@ git push
 
 3. 点击 **Save**
 
+**关于 Secrets Scanning：**
+- Netlify 会自动扫描构建输出中的敏感信息
+- Supabase 的 `anon key` 是**公开密钥**，设计为在客户端使用，这是正常的
+- 项目已配置 `netlify.toml` 来忽略这些公开密钥的扫描
+- 如果构建失败并提示 "Secrets scanning found secrets"，请检查 `netlify.toml` 配置是否正确
+
 ### 4. 触发重新部署
 
 配置环境变量后，需要重新部署：

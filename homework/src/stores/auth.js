@@ -49,7 +49,21 @@ bootstrapSession()
 
 const ensureSupabase = () => {
   if (!supabase) {
-    throw new Error('Supabase 未正确配置，请检查环境变量。')
+    const envUrl = import.meta.env.VITE_SUPABASE_URL
+    const envKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+    
+    console.error('[auth] Supabase 配置错误:', {
+      hasUrl: !!envUrl,
+      hasKey: !!envKey,
+      urlValue: envUrl || '(未设置)',
+      keyPreview: envKey ? `${envKey.substring(0, 20)}...` : '(未设置)',
+    })
+    
+    const errorMsg = 'Supabase 未正确配置，请检查环境变量。\n' +
+      '请查看浏览器控制台获取详细调试信息。\n' +
+      '如果已配置 .env 文件，请重启开发服务器。'
+    
+    throw new Error(errorMsg)
   }
 }
 

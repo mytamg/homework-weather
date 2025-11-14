@@ -30,12 +30,21 @@ npm install
 ### 2. 配置 Supabase
 
 1. 在 [Supabase](https://supabase.com) 创建新项目
-2. 在项目根目录创建 `.env` 文件，添加以下配置：
+2. 配置环境变量：
+   - 复制 `.env.example` 文件为 `.env`：
+     ```sh
+     cp .env.example .env
+     # Windows PowerShell:
+     Copy-Item .env.example .env
+     ```
+   - 编辑 `.env` 文件，填入你的 Supabase 凭证
 
-```env
-VITE_SUPABASE_URL=your_supabase_project_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-```
+   **获取凭证：**
+   - 进入 Supabase Dashboard > Settings > API
+   - 复制 **Project URL** 作为 `VITE_SUPABASE_URL`
+   - 复制 **anon/public key** 作为 `VITE_SUPABASE_ANON_KEY`
+
+   **注意：** `.env` 文件包含敏感信息，不会被提交到 Git。`.env.example` 是模板文件，可以安全地提交到版本控制。
 
 3. 在 Supabase Dashboard 的 SQL Editor 中执行 `supabase-schema.sql` 脚本来创建数据表结构
 
@@ -45,6 +54,32 @@ VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
      ```sh
      npm run seed
      ```
+
+### 2.1 Netlify 部署配置
+
+**重要：** 将代码推送到 Git 后，在 Netlify 控制台配置环境变量即可，**不需要**将 `.env` 文件提交到 Git。
+
+**快速部署步骤：**
+
+1. **推送代码到 Git**
+   ```sh
+   git add .
+   git commit -m "准备部署"
+   git push
+   ```
+
+2. **在 Netlify 配置环境变量**
+   - 登录 [Netlify Dashboard](https://app.netlify.com)
+   - 选择站点 > **Site configuration** > **Environment variables**
+   - 添加：
+     - `VITE_SUPABASE_URL` = 你的 Supabase 项目 URL
+     - `VITE_SUPABASE_ANON_KEY` = 你的 Supabase anon key
+   - 保存后 Netlify 会自动重新部署
+
+**详细说明请参考：** 
+- [SUPABASE_CONFIG.md](./SUPABASE_CONFIG.md) - Supabase 配置说明
+- [NETLIFY_DEPLOY.md](./NETLIFY_DEPLOY.md) - Netlify 部署指南
+- [NETLIFY_TROUBLESHOOTING.md](./NETLIFY_TROUBLESHOOTING.md) - 故障排查指南（如果遇到问题）
 
 ### 3. 功能说明
 

@@ -10,7 +10,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "seed": "node scripts/seed-data.js"
+    "seed": "node scripts/seed-data.js",
+    "check-env": "node check-env.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.81.1",

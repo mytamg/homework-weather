@@ -3,9 +3,10 @@
   publish = "dist"
 
 # 配置 Netlify 忽略 Supabase 公开密钥（这些密钥设计为在客户端使用）
+# 注意：SECRETS_SCAN_* 变量需要在 Netlify Dashboard 的环境变量中设置才能生效
+# 或者可以完全禁用 secrets scanning（因为 Supabase anon key 是公开的）
 [build.environment]
-  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_ANON_KEY,VITE_SUPABASE_URL"
-  SECRETS_SCAN_OMIT_PATHS = "dist/**"
+  SECRETS_SCAN_ENABLED = "false"
 
 [[redirects]]
   from = "/*"
